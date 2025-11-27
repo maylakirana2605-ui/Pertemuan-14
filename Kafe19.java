@@ -1,9 +1,17 @@
 public class Kafe19 {
-    public static void Menu(String namaPelanggan, boolean isMember) {
+    public static void Menu(String namaPelanggan, boolean isMember, String KodePromo) {
         System.out.println("Selamat datang, " + namaPelanggan + "!");
 
         if (isMember){
-            System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
+            System.out.println("Anda adalah member!");
+        }
+
+        if (KodePromo.equalsIgnoreCase("DISKON50")) {
+            System.out.println("Diskon tambahan 50%");
+        } else if (KodePromo.equalsIgnoreCase("DISKON30")){
+            System.out.println("Diskon tambahan 30%");
+        } else {
+            System.out.println("Kode promo invalid");
         }
 
         System.out.println("==== MENU RESTO KAFE ====");
@@ -17,7 +25,7 @@ public class Kafe19 {
         System.out.println("Silahkan pilih menu yang anda inginkan.");
     }
     public static void main(String[] args) {
-        Menu("Andi", true);
+        Menu("Andi", true, "diskon30");
     }
 }
 
